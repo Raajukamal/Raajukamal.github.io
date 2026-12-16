@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style><title>A. Raajukamal portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of A. Raajukamal, an entry-level SQL Developer. Dark single-page site with hero, about, skill cards, filterable Oracle SQL projects, experience, achievements, education and a contact form. Resume site, developer portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* sticky nav, split hero with photo, card sections */
+:root{color-scheme:dark;--bg:#080d1a;--fg:#e8eefc;--muted:#99a7c4;--line:#22304f;--panel:#101a30;--accent:#38bdf8;--accent2:#818cf8;--on:#06101f;--code:#050913;--codefg:#d7e3f7;--codeline:#22304f;
+--disp:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f5f8ff;--fg:#101a30;--muted:#53617e;--line:#dbe3f3;--panel:#fff;--accent:#0369a1;--accent2:#4f46e5;--on:#fff}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f8ff;--fg:#101a30;--muted:#53617e;--line:#dbe3f3;--panel:#fff;--accent:#0369a1;--accent2:#4f46e5;--on:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 2rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1100px;margin:auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;padding-block:.9rem;border-bottom:1px solid var(--line);align-items:center}
+nav b{font-family:var(--disp);margin-right:auto;color:var(--accent);letter-spacing:.08em}nav a{color:var(--muted);text-decoration:none;font-size:.88rem}nav a:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center;padding-block:4rem}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:.35rem .9rem;font-size:.82rem;color:var(--accent)}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:1.1rem 0}
+h1 span{color:var(--accent2)}
+.lead{max-width:60ch;color:var(--muted);margin:0 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:99px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font:500 .92rem var(--body);background:none;cursor:pointer}
+.btn:active,.filters button:active,.bar button:active,nav a:active{opacity:.6}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(56,189,248,.25)}
+.card:active{border-color:var(--accent);transform:translateY(-2px)}
+.btn.soon{opacity:.6;cursor:default;border-style:dashed}
+.btn.fill{background:var(--accent);color:var(--on)}
+.avatar{position:relative;justify-self:center;width:min(280px,75%);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.avatar div,.avatar img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%}
+.avatar div{display:grid;place-items:center;background:var(--panel);font:700 4rem var(--disp);color:var(--accent)}
+.avatar img{object-fit:cover}
+section{padding-block:3.2rem;border-top:1px solid var(--line);scroll-margin-top:4.5rem}
+h2{font-size:1.8rem;text-align:center;margin-bottom:2rem}
+h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin:.6rem auto 0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.about{max-width:68ch;margin:auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;min-width:0;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{font-size:1.02rem}.card p{margin:.4rem 0 0;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.8rem}
+.filters button{font:500 .85rem var(--body);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+.filters button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-bottom:1.5rem}
+.p-head h3{font-size:1.25rem}.p-head p{max-width:75ch;margin:.5rem 0;color:var(--muted)}
+.p-head .file{font:.75rem var(--mono);color:var(--accent);margin:0 0 .3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.8rem 0 1rem}
+.chips li{font:.75rem var(--mono);border:1px solid var(--line);padding:.15rem .6rem;border-radius:99px}
+.console{background:var(--code);color:var(--codefg);border-radius:10px;overflow:hidden;border:1px solid var(--codeline)}
+.bar{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem;border-bottom:1px solid var(--codeline)}
+.bar button{font:500 .8rem var(--body);color:var(--codefg);background:none;border:1px solid transparent;border-radius:6px;padding:.4rem .7rem;cursor:pointer}
+.bar button.on{background:var(--codeline)}.bar .copy{margin-left:auto;border-color:var(--codeline)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+pre{margin:0;padding:1rem;overflow:auto;max-height:320px;font:.78rem/1.55 var(--mono)}
+.timeline{display:grid;gap:1rem;max-width:820px;margin:auto;border-left:2px solid var(--line);padding-left:1.2rem}
+.row time{font:.78rem var(--mono);color:var(--accent)}
+.row h3{font-size:1.05rem}.row p{margin:.15rem 0 0;color:var(--muted)}.row p.org{color:var(--fg)}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem}
+.info{display:grid;gap:1rem;align-content:start;min-width:0}.info .card{overflow-wrap:anywhere}.info a{color:var(--accent)}
+form{display:grid;gap:.8rem;min-width:0}
+input,textarea{width:100%;font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+#note{margin:0;color:var(--muted);font-size:.88rem}
+footer{padding-top:2rem;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--muted)}
+@media(max-width:720px){nav{position:static}nav b{flex-basis:100%}nav a{padding:.6rem .35rem}.bar button{min-height:44px}.filters button{min-height:44px}.hero,.contact{grid-template-columns:minmax(0,1fr)}.hero{padding-block:2.5rem}.avatar{order:-1;width:200px}}
+</style>
+</head><body><div class="wrap">
+<nav><b>RAAJUKAMAL PORTFOLIO</b><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="home"><div>
+<span class="badge">Open to entry-level SQL Developer roles</span>
+<h1>Building reliable databases with <span>Oracle SQL and PL/SQL</span></h1>
+<p class="lead">Hi, I'm A. Raajukamal, a B.Tech graduate in Artificial Intelligence and Data Science. I work with joins, subqueries, stored procedures, triggers and relational database design.</p>
+<div class="btns"><a class="btn fill" href="#projects">View my projects</a><a class="btn" href="resume.pdf" download>Download resume</a><a class="btn" href="#contact">Contact me</a></div>
+</div><div class="avatar"><div>AR</div><img src="photo.jpg" alt="A. Raajukamal" onerror="this.remove()"></div></header>
+<section id="about"><h2>About me</h2><p class="about">I'm seeking an entry-level SQL Developer role where I can apply my skills to build efficient and reliable database solutions, learn new technologies and contribute to the organization's growth. I have interned in SQL, Data Science and Machine Learning, and trained in Oracle SQL at QSpiders.</p></section>
+<section id="skills"><h2>Skills and proficiencies</h2><div class="grid"><div class="card"><h3>Query languages</h3><p>Oracle SQL, MySQL</p></div><div class="card"><h3>Fundamentals</h3><p>SELECT, WHERE, GROUP BY, HAVING, ORDER BY</p></div><div class="card"><h3>Commands</h3><p>DDL, DML, DQL, DCL, TCL</p></div><div class="card"><h3>Functions</h3><p>COUNT, SUM, AVG, MIN, MAX, single-row functions, NVL</p></div><div class="card"><h3>Joins</h3><p>Inner, left outer, self, multiple-table</p></div><div class="card"><h3>Subqueries</h3><p>Single-row, multiple-row, nested, correlated, ANY, ALL, EXISTS, NOT EXISTS</p></div><div class="card"><h3>Database design</h3><p>Primary, foreign and unique keys, constraints, normalization</p></div><div class="card"><h3>Advanced SQL</h3><p>Stored procedures, triggers, indexing, transactions, SAVEPOINT</p></div><div class="card"><h3>Window functions</h3><p>RANK, DENSE_RANK, ROW_NUMBER</p></div><div class="card"><h3>Security</h3><p>GRANT, REVOKE, role-based access control</p></div></div></section>
+<section id="projects"><h2>Featured projects</h2>
+<div class="filters"><button class="on" data-f="all">All projects</button><button data-f="hospital banking">Database systems</button><button data-f="food">Data analysis</button></div><article class="project" id="hospital">
+<div class="p-head"><p class="file">01_hospital_management.sql</p><h3>Hospital and Appointment Management System</h3><p>Six normalized tables for patients, doctors, specializations, appointments, prescriptions and billing. A stored procedure books the slot and raises the bill in one transaction, and a trigger blocks double bookings.</p>
+<ul class="chips"><li>6 tables</li><li>Stored procedure</li><li>Trigger</li><li>COMMIT / ROLLBACK</li><li>GRANT / REVOKE</li></ul></div>
+<a class="btn" href="https://github.com/Raajukamal/Oracle-sql-projects" target="_blank" rel="noopener">View on GitHub</a></article><article class="project" id="banking">
+<div class="p-head"><p class="file">02_banking_fraud_detection.sql</p><h3>Digital Banking and Fraud Detection System</h3><p>Atomic fund transfers with row-level locking and balance checks. Triggers write an audit row for every transfer and raise an alert at ₹1,00,000 or more. An analytic query finds transfers far above the sender's average.</p>
+<ul class="chips"><li>5 tables</li><li>FOR UPDATE locking</li><li>2 triggers</li><li>Window functions</li><li>Audit log</li></ul></div>
+<a class="btn" href="https://github.com/Raajukamal/Oracle-sql-projects" target="_blank" rel="noopener">View on GitHub</a></article><article class="project" id="food">
+<div class="p-head"><p class="file">03_food_delivery_analysis.sql</p><h3>Food Delivery Order and Logistics Analysis</h3><p>Business analysis over orders, restaurants, delivery partners and promo codes: revenue ranking, average delivery time, promo usage, peak ordering hours and above-average customers.</p>
+<ul class="chips"><li>5 tables</li><li>Multi-table joins</li><li>DENSE_RANK</li><li>Indexing</li><li>NULL handling</li></ul></div>
+<a class="btn" href="https://github.com/Raajukamal/Oracle-sql-projects" target="_blank" rel="noopener">View on GitHub</a></article></section>
+<section id="experience"><h2>Work experience</h2><div class="timeline"><div class="row"><time>Oct – Dec 2025</time><div><h3>Data Science Intern</h3><p class="org">MSquare Technologies, Coimbatore</p><p>Prepared and preprocessed real-world datasets using Python and Excel. Practiced SQL queries to retrieve, filter and analyze structured data.</p></div></div><div class="row"><time>11 – 25 Jun 2024</time><div><h3>SQL Intern</h3><p class="org">Maruthi Technologies</p><p>Completed a 15-day internship in SQL.</p></div></div><div class="row"><time>15 days</time><div><h3>Machine Learning Intern</h3><p class="org">Crescent Infotech</p><p>Completed a 15-day internship in Machine Learning.</p></div></div><div class="row"><time>2 months</time><div><h3>SQL Trainee</h3><p class="org">QSpiders Training Institute</p><p>Trained in Oracle SQL and relational database concepts. Practiced joins, subqueries and aggregate functions.</p></div></div><div class="row"><time>Workshop</time><div><h3>Machine Learning Workshop</h3><p class="org">IIT Madras, Chennai</p><p>Attended a Machine Learning workshop conducted by Top Scanners.</p></div></div></div></section>
+<section id="achievements"><h2>Key achievements</h2><div class="grid"><div class="card"><h3>Cricket team captain</h3><p>P.A. College of Engineering and Technology, Men's Division</p></div><div class="card"><h3>1st Prize, Solo Dance</h3><p>Performance conducted by Lions Club, Udumalpet</p></div><div class="card"><h3>District-level athlete</h3><p>4x100m Relay, T.E.A. Public School</p></div></div></section>
+<section id="education"><h2>Education</h2><div class="timeline">
+<div class="row"><time>2022 – 2026</time><h3>B.Tech, Artificial Intelligence and Data Science</h3><p class="org">P.A. College of Engineering and Technology</p><p>CGPA 7.5 / 10</p></div>
+<div class="row"><time>HSC · 71%</time><h3>Higher Secondary Certificate</h3><p class="org">RGM Higher Secondary School, Pethappampatti</p></div>
+<div class="row"><time>SSLC · 73%</time><h3>Secondary School Certificate</h3><p class="org">RGM Higher Secondary School, Pethappampatti</p></div></div></section>
+<section id="contact"><h2>Contact me</h2><div class="contact"><div class="info">
+<div class="card"><h3>Email</h3><p>leela.aathava@gmail.com</p></div><div class="card"><h3>Phone</h3><p>+91-6380955482</p></div><div class="card"><h3>LinkedIn</h3><p><a href="https://linkedin.com/in/a-raaju-kamal" target="_blank" rel="noopener">linkedin.com/in/a-raaju-kamal</a></p></div></div>
+<form name="contact" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="contact">
+<input id="f-name" name="name" placeholder="Full name" aria-label="Full name" required>
+<input id="f-email" name="email" type="email" placeholder="Email address" aria-label="Email address" required>
+<input id="f-phone" name="phone" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
+<textarea id="f-msg" name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+<div><button class="btn fill">Send message</button></div><p id="note" role="status"></p></form></div></section>
+<footer>RAAJUKAMAL PORTFOLIO · © 2026 A. Raajukamal</footer>
+</div>
+<script>
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.querySelectorAll('nav a,.btns a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView()}));
+document.querySelectorAll('.console').forEach(c=>{
+ const pres=c.querySelectorAll('pre');
+ c.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  c.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  pres.forEach(p=>p.hidden=p.dataset.p!==b.dataset.v);});
+ const k=c.querySelector('.copy'),p=pres[0];
+ k.onclick=()=>navigator.clipboard.writeText(p.textContent).then(()=>k.textContent='Copied',()=>{
+  c.querySelector('.tab').click();const r=document.createRange();r.selectNodeContents(p);
+  const s=getSelection();s.removeAllRanges();s.addRange(r);k.textContent='Selected, press Ctrl+C';
+ }).finally(()=>setTimeout(()=>k.textContent='Copy code',2000));
+});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.project').forEach(p=>p.hidden=b.dataset.f!=='all'&&!b.dataset.f.split(' ').includes(p.id));
+});
+const form=document.querySelector('form'),note=document.getElementById('note');
+form.onsubmit=e=>{e.preventDefault();
+ if(!location.hostname.endsWith('netlify.app')){note.textContent='This form starts working after the site is published on Netlify.';return}
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form))})
+  .then(r=>{if(!r.ok)throw 0;form.reset();note.textContent='Message sent successfully!'})
+  .catch(()=>note.textContent='Message could not be sent. Please email me instead.');
+};
+</script>
+</body></html>
