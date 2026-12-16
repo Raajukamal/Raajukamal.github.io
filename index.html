@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style><title>A. Raajukamal portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of A. Raajukamal, an entry-level SQL Developer. Dark single-page site with hero, about, skill cards, filterable Oracle SQL projects, experience, achievements, education and a contact form. Resume site, developer portfolio.">
+<meta name="claude:search" content="Personal portfolio website of A. Raajukamal, an entry-level SQL Developer. Dark single-page site with hero, about, skill cards, filterable Oracle SQL projects, experience, achievements, education and an email contact section. Resume site, developer portfolio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -27,6 +27,7 @@ h1 span{color:var(--accent2)}
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(56,189,248,.25)}
 .card:active{border-color:var(--accent);transform:translateY(-2px)}
 .btn.soon{opacity:.6;cursor:default;border-style:dashed}
+.mail{align-self:start;min-width:0;overflow-wrap:anywhere}.mail p:last-of-type{color:var(--fg);margin:.8rem 0 1.2rem}
 .btn.fill{background:var(--accent);color:var(--on)}
 .avatar{position:relative;justify-self:center;width:min(280px,75%);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
 .avatar div,.avatar img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%}
@@ -95,12 +96,7 @@ footer{padding-top:2rem;border-top:1px solid var(--line);text-align:center;font-
 <div class="row"><time>SSLC · 73%</time><h3>Secondary School Certificate</h3><p class="org">RGM Higher Secondary School, Pethappampatti</p></div></div></section>
 <section id="contact"><h2>Contact me</h2><div class="contact"><div class="info">
 <div class="card"><h3>Email</h3><p>leela.aathava@gmail.com</p></div><div class="card"><h3>Phone</h3><p>+91-6380955482</p></div><div class="card"><h3>LinkedIn</h3><p><a href="https://linkedin.com/in/a-raaju-kamal" target="_blank" rel="noopener">linkedin.com/in/a-raaju-kamal</a></p></div></div>
-<form name="contact" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="contact">
-<input id="f-name" name="name" placeholder="Full name" aria-label="Full name" required>
-<input id="f-email" name="email" type="email" placeholder="Email address" aria-label="Email address" required>
-<input id="f-phone" name="phone" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
-<textarea id="f-msg" name="message" rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
-<div><button class="btn fill">Send message</button></div><p id="note" role="status"></p></form></div></section>
+<div class="card mail"><h3>Email me</h3><p>Have a job opening or a question? Send me an email and I'll get back to you.</p><p><b>leela.aathava@gmail.com</b></p><div class="btns"><a class="btn fill" href="mailto:leela.aathava@gmail.com">Email me</a><a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=leela.aathava@gmail.com" target="_blank" rel="noopener">Open in Gmail</a><button class="btn" id="copymail" type="button">Copy email</button></div></div></div></section>
 <footer>RAAJUKAMAL PORTFOLIO · © 2026 A. Raajukamal</footer>
 </div>
 <script>
@@ -121,12 +117,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.project').forEach(p=>p.hidden=b.dataset.f!=='all'&&!b.dataset.f.split(' ').includes(p.id));
 });
-const form=document.querySelector('form'),note=document.getElementById('note');
-form.onsubmit=e=>{e.preventDefault();
- if(!location.hostname.endsWith('netlify.app')){note.textContent='This form starts working after the site is published on Netlify.';return}
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form))})
-  .then(r=>{if(!r.ok)throw 0;form.reset();note.textContent='Message sent successfully!'})
-  .catch(()=>note.textContent='Message could not be sent. Please email me instead.');
-};
+const cm=document.getElementById('copymail');
+cm.onclick=()=>navigator.clipboard.writeText('leela.aathava@gmail.com').then(()=>cm.textContent='Copied',()=>cm.textContent='Select the address above').finally(()=>setTimeout(()=>cm.textContent='Copy email',2500));
 </script>
 </body></html>
